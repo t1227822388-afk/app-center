@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17243b">
+<title>海外应用下载中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#182230;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif}
+header{background:linear-gradient(135deg,#17243b,#263f67);color:#fff;padding:30px 20px 26px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto;padding:0 16px 36px}h1{font-size:27px;margin:0 0 8px}.sub{color:#d5deeb;font-size:14px}
+.search{margin-top:20px;width:100%;border:0;border-radius:12px;padding:14px 15px;font-size:15px;outline:none}
+h2{font-size:18px;margin:26px 2px 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#fff;border-radius:17px;padding:17px;box-shadow:0 3px 14px #17243b0b;display:flex;flex-direction:column;gap:9px}
+.icon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:#fff;font-size:23px;font-weight:800}
+.x{background:#111}.yt{background:#f00}.ig{background:linear-gradient(45deg,#ffb347,#f04b79,#8134af)}.tt{background:#111}
+.name{font-size:17px;font-weight:750}.desc{font-size:13px;color:#667085;min-height:36px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
+a{font-size:13px;text-decoration:none;padding:9px 11px;border-radius:9px;background:#edf2f8;color:#20334f;font-weight:650}
+a.primary{background:#1d4ed8;color:white}
+.note{margin-top:20px;color:#667085;font-size:12px;line-height:1.7}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>海外应用下载中心</h1>
+<div class="sub">常用海外应用 · 官方网站与安卓下载入口</div>
+<input class="search" id="q" placeholder="搜索应用名称，例如 TikTok、推特…" aria-label="搜索应用">
+</div></header>
+<main class="wrap">
+<h2>社交媒体与视频</h2>
+<div class="grid" id="apps">
+<section class="card" data-name="推特 X Twitter">
+<div class="icon x">𝕏</div><div class="name">推特 X</div>
+<div class="desc">全球社交与资讯平台</div>
+<div class="links"><a class="primary" href="https://x.com/" target="_blank" rel="noopener">官方网站</a><a href="https://play.google.com/store/apps/details?id=com.twitter.android" target="_blank" rel="noopener">安卓下载</a></div>
+</section>
+<section class="card" data-name="YouTube 油管">
+<div class="icon yt">▶</div><div class="name">YouTube（油管）</div>
+<div class="desc">全球视频与创作者平台</div>
+<div class="links"><a class="primary" href="https://www.youtube.com/" target="_blank" rel="noopener">官方网站</a><a href="https://play.google.com/store/apps/details?id=com.google.android.youtube" target="_blank" rel="noopener">安卓下载</a></div>
+</section>
+<section class="card" data-name="Instagram Ins">
+<div class="icon ig">◎</div><div class="name">Instagram（Ins）</div>
+<div class="desc">照片、短视频与社交分享</div>
+<div class="links"><a class="primary" href="https://www.instagram.com/" target="_blank" rel="noopener">官方网站</a><a href="https://play.google.com/store/apps/details?id=com.instagram.android" target="_blank" rel="noopener">安卓下载</a></div>
+</section>
+<section class="card" data-name="TikTok 抖音国际版">
+<div class="icon tt">♪</div><div class="name">TikTok</div>
+<div class="desc">短视频与全球热门内容</div>
+<div class="links"><a class="primary" href="https://www.tiktok.com/" target="_blank" rel="noopener">官方网站</a><a href="https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically" target="_blank" rel="noopener">安卓下载</a></div>
+</section>
+</div>
+<p class="note">说明：本网站仅提供应用介绍和官方入口，不托管安装包。Google Play 的可用性可能因国家或地区、设备及账号设置而不同；如无法下载，请优先查看应用官方网站提供的渠道。</p>
+</main>
+<script>
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.name.toLowerCase().includes(v)?'flex':'none';});});
+</script>
+</body>
+</html>
